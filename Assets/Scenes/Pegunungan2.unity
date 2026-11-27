@@ -15652,10 +15652,11 @@ MonoBehaviour:
   - {fileID: 1578195539}
   overlayPanelUI: {fileID: 661212160}
   overlayImageDisplay: {fileID: 11202407}
-  durasiPopUpHewan: 2.5
+  durasiPopUpHewan: 9
   daftarOverlayHewan:
   - namaHewan: Cendrawasih Botak
     spriteOverlay: {fileID: 6134202358336713118, guid: badc84aacebf67740b2dd90e55282a5d, type: 3}
+    sfxDapatHewan: {fileID: 8300000, guid: 8de37f6f719f8744e857f8f011effe51, type: 3}
   gameOverPanel: {fileID: 904919088}
   nextSceneName: MainMenu
   isTimerRunning: 0

@@ -12093,10 +12093,11 @@ MonoBehaviour:
   - {fileID: 1190502888}
   overlayPanelUI: {fileID: 952970533}
   overlayImageDisplay: {fileID: 485674412}
-  durasiPopUpHewan: 2.5
+  durasiPopUpHewan: 9
   daftarOverlayHewan:
   - namaHewan: Kangguru Pohon
     spriteOverlay: {fileID: -3520836063353769942, guid: 1f95aef1b2625a4428b5b09bf410a34a, type: 3}
+    sfxDapatHewan: {fileID: 8300000, guid: 0d253c1353b060849a9dedb159db3188, type: 3}
   gameOverPanel: {fileID: 1429012536}
   nextSceneName: MainMenu
   isTimerRunning: 0

@@ -10,6 +10,7 @@ public class OverlayHewanGameplayData
 {
     public string namaHewan;      // SAMA PERSIS dengan namaHewan di animalStages (misal: "Cendrawasih")
     public Sprite spriteOverlay;  // Drag sprite popup_cen, popup_cen_botak, dll ke sini
+    public AudioClip sfxDapatHewan;
 }
     
 [System.Serializable]
@@ -22,6 +23,14 @@ public class AnimalStage
     
     [Header("Waktu Berburu (Detik)")] 
     public float timeLimit = 60f; 
+}
+
+[System.Serializable]
+public class OverlayGameplayData // (Sesuaikan dengan nama struct/class kamu di GameManager)
+{
+    public string namaHewan;
+    public Sprite spriteOverlay;
+    public AudioClip sfxDapatHewan; // <--- TAMBAHKAN BARIS INI
 }
 
 public class GameManager : MonoBehaviour
@@ -511,6 +520,7 @@ public class GameManager : MonoBehaviour
     private IEnumerator TampilkanOverlayDanLanjut(string namaHewan)
     {
         Sprite spriteDitemukan = null;
+        AudioClip audioDitemukan = null; // <--- 1. Siapkan penampung audio
 
         if (daftarOverlayHewan != null && daftarOverlayHewan.Length > 0)
         {
@@ -519,6 +529,7 @@ public class GameManager : MonoBehaviour
                 if (data != null && data.namaHewan == namaHewan)
                 {
                     spriteDitemukan = data.spriteOverlay;
+                    audioDitemukan = data.sfxDapatHewan; // <--- 2. Ambil clip sesuai hewan
                     break;
                 }
             }
@@ -527,7 +538,13 @@ public class GameManager : MonoBehaviour
         if (spriteDitemukan != null && overlayPanelUI != null && overlayImageDisplay != null)
         {
             overlayImageDisplay.sprite = spriteDitemukan;
-            overlayPanelUI.SetActive(true); // Popup muncul MENIMPA buku foto
+            overlayPanelUI.SetActive(true);
+
+            // <--- 3. Putar audio gabungan khusus hewan tersebut lewat AudioManager
+            if (audioDitemukan != null && AudioManager.instance != null)
+            {
+                AudioManager.instance.PlaySFX(audioDitemukan);
+            }
 
             yield return new WaitForSeconds(durasiPopUpHewan);
 
@@ -538,13 +555,11 @@ public class GameManager : MonoBehaviour
             yield return new WaitForSeconds(1.5f);
         }
 
-        // SEKARANG baru matikan panel buku setelah pop-up selesai
         if (finalPanelUI != null) finalPanelUI.SetActive(false);
         if (playerTransform != null) playerTransform.GetComponent<PlayerController>().enabled = true;
 
         EksekusiPindahStage();
     }
-
     private void EksekusiPindahStage()
     {
         currentStageIndex++;

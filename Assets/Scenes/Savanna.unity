@@ -8933,10 +8933,11 @@ MonoBehaviour:
   - {fileID: 398548524}
   overlayPanelUI: {fileID: 1293518970}
   overlayImageDisplay: {fileID: 952541402}
-  durasiPopUpHewan: 2.5
+  durasiPopUpHewan: 9
   daftarOverlayHewan:
   - namaHewan: Walabi Semak
     spriteOverlay: {fileID: 8831468622286218251, guid: 39794183b334a944faf21ee033090059, type: 3}
+    sfxDapatHewan: {fileID: 8300000, guid: ce8bb8c2f1488c343b6d3adc88c67179, type: 3}
   gameOverPanel: {fileID: 904919088}
   nextSceneName: MainMenu
   isTimerRunning: 0

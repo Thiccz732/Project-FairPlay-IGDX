@@ -2460,7 +2460,7 @@ MonoBehaviour:
   animalStages:
   - namaHewan: Kasuari
     animalPrefab: {fileID: 7718305887417924496, guid: b2a7d61388ddb3f438f0cd49cc728e56, type: 3}
-    requiredClues: 1
+    requiredClues: 4
     animalSpawnPoints:
     - {fileID: 1489888799}
     - {fileID: 1373222698}
@@ -2485,10 +2485,11 @@ MonoBehaviour:
   - {fileID: 1650435363}
   overlayPanelUI: {fileID: 1995473742}
   overlayImageDisplay: {fileID: 233505389}
-  durasiPopUpHewan: 2.5
+  durasiPopUpHewan: 9
   daftarOverlayHewan:
   - namaHewan: Kasuari
     spriteOverlay: {fileID: -7324994766376551875, guid: eb8c1b986c1579c448178d8a72336ac8, type: 3}
+    sfxDapatHewan: {fileID: 8300000, guid: e3eaed9ef4882b946a717c1afe97d37d, type: 3}
   gameOverPanel: {fileID: 119264382}
   nextSceneName: MainMenu
   isTimerRunning: 0
