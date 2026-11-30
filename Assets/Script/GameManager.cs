@@ -5,7 +5,6 @@ using System.Collections;
 using TMPro; 
 
 [System.Serializable]
-
 public class OverlayHewanGameplayData
 {
     public string namaHewan;      // SAMA PERSIS dengan namaHewan di animalStages (misal: "Cendrawasih")
@@ -234,11 +233,11 @@ public class GameManager : MonoBehaviour
                     }
                 }
             }
-        else 
-        {
-            teksTimer.color = Color.white;
-            lastBeepSecond = -1; // Reset tracker detik jika waktu masih aman
-        }
+            else 
+            {
+                teksTimer.color = Color.white;
+                lastBeepSecond = -1; // Reset tracker detik jika waktu masih aman
+            }
         }
     }
 
@@ -264,7 +263,6 @@ public class GameManager : MonoBehaviour
         {
             gameOverPanel.SetActive(true);
         }
-        
     }
 
     private void StartStage()
@@ -300,7 +298,7 @@ public class GameManager : MonoBehaviour
         SetTrackerUIVisible(true); 
     }
 
-    public void RegisterSnapshot(Sprite snapshot, bool isAnimal)
+    public void RegisterSnapshot(Sprite snapshot, bool isAnimal, GameObject targetObject = null)
     {
         if (isAnimal)
         {
@@ -313,6 +311,19 @@ public class GameManager : MonoBehaviour
         }
         else
         {
+            // Hapus asset clue yang baru saja dijepret agar map tidak clutter
+            if (targetObject != null)
+            {
+                if (ClueSpawner.instance != null)
+                {
+                    ClueSpawner.instance.RemoveClue(targetObject);
+                }
+                else
+                {
+                    Destroy(targetObject);
+                }
+            }
+
             cluesFound++;
             UpdateUISisaClue(); 
 
@@ -560,6 +571,7 @@ public class GameManager : MonoBehaviour
 
         EksekusiPindahStage();
     }
+
     private void EksekusiPindahStage()
     {
         currentStageIndex++;

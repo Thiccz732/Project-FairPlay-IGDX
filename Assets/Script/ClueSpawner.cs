@@ -37,6 +37,19 @@ public class ClueSpawner : MonoBehaviour
         activeClues.Clear(); // Kosongkan daftar
     }
 
+    // FUNGSI BARU: Hapus satu clue spesifik setelah dijepret
+    public void RemoveClue(GameObject clueToRemove)
+    {
+        if (clueToRemove != null)
+        {
+            if (activeClues.Contains(clueToRemove))
+            {
+                activeClues.Remove(clueToRemove);
+            }
+            Destroy(clueToRemove);
+        }
+    }
+
     // Dipanggil oleh GameManager saat ronde baru dimulai
     public void SpawnClues(int amountToSpawn)
     {

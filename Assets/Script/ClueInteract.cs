@@ -273,7 +273,8 @@ public class ClueInteract : MonoBehaviour
 
         if (GameManager.instance != null)
         {
-            GameManager.instance.RegisterSnapshot(newSnapshot, isFinalAnimal);
+            // Mengirimkan gameObject clue ini agar langsung dihapus dari map setelah dijepret
+            GameManager.instance.RegisterSnapshot(newSnapshot, isFinalAnimal, gameObject);
         }
     }
 
