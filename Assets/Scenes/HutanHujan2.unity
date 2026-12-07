@@ -2466,7 +2466,7 @@ MonoBehaviour:
     - {fileID: 1373222698}
     - {fileID: 387029806}
     - {fileID: 1714879520}
-    timeLimit: 150
+    timeLimit: 250
   teleportInterval: 25
   isTeleportPaused: 0
   isPhotoModeActive: 0
