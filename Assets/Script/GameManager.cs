@@ -531,7 +531,7 @@ public class GameManager : MonoBehaviour
     private IEnumerator TampilkanOverlayDanLanjut(string namaHewan)
     {
         Sprite spriteDitemukan = null;
-        AudioClip audioDitemukan = null; // <--- 1. Siapkan penampung audio
+        AudioClip audioDitemukan = null; // 1. Siapkan penampung audio
 
         if (daftarOverlayHewan != null && daftarOverlayHewan.Length > 0)
         {
@@ -540,7 +540,7 @@ public class GameManager : MonoBehaviour
                 if (data != null && data.namaHewan == namaHewan)
                 {
                     spriteDitemukan = data.spriteOverlay;
-                    audioDitemukan = data.sfxDapatHewan; // <--- 2. Ambil clip sesuai hewan
+                    audioDitemukan = data.sfxDapatHewan; // 2. Ambil clip sesuai hewan
                     break;
                 }
             }
